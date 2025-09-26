@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore - Professional E-commerce Store</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stripe.js -->
+    <script src="https://js.stripe.com/v3/"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="fas fa-store me-2"></i>TechStore
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#products">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <div class="input-group me-3" style="width: 300px;">
+                        <input type="text" class="form-control" placeholder="Search products..." id="searchInput">
+                        <button class="btn btn-outline-light" type="button" id="searchBtn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    <button class="btn btn-outline-light me-2 position-relative" id="cartBtn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="cartCount">0</span>
+                    </button>
+                    <button class="btn btn-outline-light me-2" id="ordersBtn">
+                        <i class="fas fa-receipt"></i> Orders
+                    </button>
+                    <button class="btn btn-light" data-bs-toggle="modal" data-bs-target="#loginModal">
+                        <i class="fas fa-user"></i> Login
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Carousel -->
+    <section id="home" class="hero-section">
+        <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <div class="carousel-bg" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <div class="container">
+                            <div class="row align-items-center min-vh-75">
+                                <div class="col-lg-6">
+                                    <h1 class="display-4 fw-bold text-white mb-4">Latest Technology at Your Fingertips</h1>
+                                    <p class="lead text-white mb-4">Discover amazing deals on smartphones, laptops, and tech accessories.</p>
+                                    <button class="btn btn-warning btn-lg px-4" onclick="scrollToSection('products')">
+                                        <i class="fas fa-shopping-bag me-2"></i>Shop Now
+                                    </button>
+                                </div>
+                                <div class="col-lg-6">
+                                    <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500" alt="Technology" class="img-fluid rounded shadow-lg">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="carousel-bg" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <div class="container">
+                            <div class="row align-items-center min-vh-75">
+                                <div class="col-lg-6">
+                                    <h1 class="display-4 fw-bold text-white mb-4">Premium Audio Experience</h1>
+                                    <p class="lead text-white mb-4">High-quality headphones and speakers for music lovers.</p>
+                                    <button class="btn btn-success btn-lg px-4" onclick="scrollToSection('products')">
+                                        <i class="fas fa-headphones me-2"></i>Explore Audio
+                                    </button>
+                                </div>
+                                <div class="col-lg-6">
+                                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500" alt="Headphones" class="img-fluid rounded shadow-lg">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="carousel-bg" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <div class="container">
+                            <div class="row align-items-center min-vh-75">
+                                <div class="col-lg-6">
+                                    <h1 class="display-4 fw-bold text-white mb-4">Smart Home Solutions</h1>
+                                    <p class="lead text-white mb-4">Transform your home with our smart devices and IoT solutions.</p>
+                                    <button class="btn btn-info btn-lg px-4" onclick="scrollToSection('products')">
+                                        <i class="fas fa-home me-2"></i>Smart Home
+                                    </button>
+                                </div>
+                                <div class="col-lg-6">
+                                    <img src="https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=500" alt="Smart Home" class="img-fluid rounded shadow-lg">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-shipping-fast"></i>
+                        </div>
+                        <h5>Free Shipping</h5>
+                        <p class="text-muted">Free delivery on orders over $50</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-undo-alt"></i>
+                        </div>
+                        <h5>Easy Returns</h5>
+                        <p class="text-muted">30-day return policy</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h5>Secure Payment</h5>
+                        <p class="text-muted">100% secure transactions</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h5>24/7 Support</h5>
+                        <p class="text-muted">Round-the-clock customer service</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold">Featured Products</h2>
+                <p class="lead text-muted">Discover our best-selling items</p>
+            </div>
+            
+            <!-- Category Filters -->
+            <div class="text-center mb-4">
+                <button class="btn btn-outline-primary me-2 category-btn active" data-category="all">All Products</button>
+                <button class="btn btn-outline-primary me-2 category-btn" data-category="smartphones">Smartphones</button>
+                <button class="btn btn-outline-primary me-2 category-btn" data-category="laptops">Laptops</button>
+                <button class="btn btn-outline-primary me-2 category-btn" data-category="audio">Audio</button>
+                <button class="btn btn-outline-primary me-2 category-btn" data-category="accessories">Accessories</button>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="row" id="productsContainer">
+                <!-- Products will be dynamically loaded here -->
+            </div>
+
+            <!-- Load More Button -->
+            <div class="text-center mt-4">
+                <button class="btn btn-primary btn-lg" id="loadMoreBtn">
+                    <i class="fas fa-plus-circle me-2"></i>Load More Products
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-5 bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h2 class="display-5 fw-bold mb-4">About TechStore</h2>
+                    <p class="lead">We are passionate about bringing you the latest technology at unbeatable prices.</p>
+                    <p>With over 10 years of experience in the tech industry, TechStore has become a trusted name for quality electronics and exceptional customer service. Our mission is to make cutting-edge technology accessible to everyone.</p>
+                    <div class="row mt-4">
+                        <div class="col-6">
+                            <h4 class="text-primary">1M+</h4>
+                            <p class="mb-0">Happy Customers</p>
+                        </div>
+                        <div class="col-6">
+                            <h4 class="text-primary">10K+</h4>
+                            <p class="mb-0">Products Sold</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=600" alt="About Us" class="img-fluid rounded shadow">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold">Contact Us</h2>
+                <p class="lead text-muted">Get in touch with our team</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <form id="contactForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Name</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Subject</label>
+                            <input type="text" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Message</label>
+                            <textarea class="form-control" rows="5" required></textarea>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-primary btn-lg px-5">Send Message</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5><i class="fas fa-store me-2"></i>TechStore</h5>
+                    <p class="text-muted">Your trusted partner for all technology needs. Quality products, exceptional service.</p>
+                    <div class="social-links">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6>Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#home" class="text-muted">Home</a></li>
+                        <li><a href="#products" class="text-muted">Products</a></li>
+                        <li><a href="#about" class="text-muted">About</a></li>
+                        <li><a href="#contact" class="text-muted">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h6>Categories</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-muted">Smartphones</a></li>
+                        <li><a href="#" class="text-muted">Laptops</a></li>
+                        <li><a href="#" class="text-muted">Audio</a></li>
+                        <li><a href="#" class="text-muted">Accessories</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h6>Newsletter</h6>
+                    <p class="text-muted small">Subscribe to get updates on new products and offers</p>
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="Your email">
+                        <button class="btn btn-primary">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2025 TechStore. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Modal -->
+    <div class="modal fade" id="cartModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Shopping Cart</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="cartItems">
+                        <div class="text-center py-4">
+                            <i class="fas fa-shopping-cart fa-3x text-muted mb-3"></i>
+                            <p class="text-muted">Your cart is empty</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-between">
+                    <div>
+                        <strong>Subtotal: $<span id="cartSubtotal">0.00</span></strong><br>
+                        <small class="text-muted">Shipping: $<span id="shippingCost">5.99</span></small><br>
+                        <strong class="text-primary">Total: $<span id="cartTotal">0.00</span></strong>
+                    </div>
+                    <div>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Continue Shopping</button>
+                        <button type="button" class="btn btn-primary" id="checkoutBtn">
+                            <i class="fas fa-credit-card me-2"></i>Proceed to Checkout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div class="modal fade" id="productModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="productModalTitle">Product Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="productModalBody">
+                    <!-- Product details will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Login / Register</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <ul class="nav nav-tabs" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link active" data-bs-toggle="tab" href="#loginTab">Login</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" data-bs-toggle="tab" href="#registerTab">Register</a>
+                        </li>
+                    </ul>
+                    <div class="tab-content mt-3">
+                        <div id="loginTab" class="tab-pane active">
+                            <form id="loginForm">
+                                <div class="mb-3">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-control" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Password</label>
+                                    <input type="password" class="form-control" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">Login</button>
+                            </form>
+                        </div>
+                        <div id="registerTab" class="tab-pane">
+                            <form id="registerForm">
+                                <div class="mb-3">
+                                    <label class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-control" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Password</label>
+                                    <input type="password" class="form-control" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Confirm Password</label>
+                                    <input type="password" class="form-control" required>
+                                </div>
+                                <button type="submit" class="btn btn-success w-100">Register</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal fade" id="checkoutModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-credit-card me-2"></i>Secure Checkout
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <div class="checkout-steps">
+                                <!-- Step 1: Shipping Information -->
+                                <div class="step-card active" id="step1">
+                                    <div class="step-header">
+                                        <h6><i class="fas fa-truck me-2"></i>1. Shipping Information</h6>
+                                    </div>
+                                    <div class="step-content">
+                                        <form id="shippingForm">
+                                            <div class="row">
+                                                <div class="col-md-6 mb-3">
+                                                    <label class="form-label">First Name *</label>
+                                                    <input type="text" class="form-control" name="firstName" required>
+                                                </div>
+                                                <div class="col-md-6 mb-3">
+                                                    <label class="form-label">Last Name *</label>
+                                                    <input type="text" class="form-control" name="lastName" required>
+                                                </div>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">Email Address *</label>
+                                                <input type="email" class="form-control" name="email" required>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">Phone Number *</label>
+                                                <input type="tel" class="form-control" name="phone" required>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">Address *</label>
+                                                <input type="text" class="form-control" name="address" required>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-6 mb-3">
+                                                    <label class="form-label">City *</label>
+                                                    <input type="text" class="form-control" name="city" required>
+                                                </div>
+                                                <div class="col-md-3 mb-3">
+                                                    <label class="form-label">State *</label>
+                                                    <select class="form-control" name="state" required>
+                                                        <option value="">Select State</option>
+                                                        <option value="CA">California</option>
+                                                        <option value="NY">New York</option>
+                                                        <option value="TX">Texas</option>
+                                                        <option value="FL">Florida</option>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-3 mb-3">
+                                                    <label class="form-label">ZIP Code *</label>
+                                                    <input type="text" class="form-control" name="zipCode" required>
+                                                </div>
+                                            </div>
+                                            <button type="button" class="btn btn-primary" onclick="nextStep(2)">
+                                                Continue to Payment <i class="fas fa-arrow-right ms-2"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+
+                                <!-- Step 2: Payment Information -->
+                                <div class="step-card" id="step2">
+                                    <div class="step-header">
+                                        <h6><i class="fas fa-credit-card me-2"></i>2. Payment Information</h6>
+                                    </div>
+                                    <div class="step-content">
+                                        <div class="payment-methods mb-4">
+                                            <div class="form-check mb-3">
+                                                <input class="form-check-input" type="radio" name="paymentMethod" id="creditCard" value="card" checked>
+                                                <label class="form-check-label" for="creditCard">
+                                                    <i class="fab fa-cc-visa me-2"></i>
+                                                    <i class="fab fa-cc-mastercard me-2"></i>
+                                                    <i class="fab fa-cc-amex me-2"></i>
+                                                    Credit/Debit Card
+                                                </label>
+                                            </div>
+                                            <div class="form-check mb-3">
+                                                <input class="form-check-input" type="radio" name="paymentMethod" id="paypal" value="paypal">
+                                                <label class="form-check-label" for="paypal">
+                                                    <i class="fab fa-paypal me-2"></i>PayPal
+                                                </label>
+                                            </div>
+                                        </div>
+                                        
+                                        <div id="card-element" class="mb-3">
+                                            <!-- Stripe Elements will create form elements here -->
+                                        </div>
+                                        <div id="card-errors" role="alert" class="text-danger mb-3"></div>
+                                        
+                                        <div class="d-flex justify-content-between">
+                                            <button type="button" class="btn btn-outline-secondary" onclick="prevStep(1)">
+                                                <i class="fas fa-arrow-left me-2"></i>Back to Shipping
+                                            </button>
+                                            <button type="button" class="btn btn-primary" onclick="nextStep(3)">
+                                                Review Order <i class="fas fa-arrow-right ms-2"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Step 3: Order Review -->
+                                <div class="step-card" id="step3">
+                                    <div class="step-header">
+                                        <h6><i class="fas fa-clipboard-check me-2"></i>3. Review Order</h6>
+                                    </div>
+                                    <div class="step-content">
+                                        <div id="orderReview"></div>
+                                        <div class="d-flex justify-content-between mt-4">
+                                            <button type="button" class="btn btn-outline-secondary" onclick="prevStep(2)">
+                                                <i class="fas fa-arrow-left me-2"></i>Back to Payment
+                                            </button>
+                                            <button type="button" class="btn btn-success btn-lg" id="placeOrderBtn">
+                                                <i class="fas fa-lock me-2"></i>Place Order Securely
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-4">
+                            <div class="order-summary-card">
+                                <h6 class="mb-3">Order Summary</h6>
+                                <div id="checkoutOrderSummary"></div>
+                                <hr>
+                                <div class="d-flex justify-content-between">
+                                    <span>Subtotal:</span>
+                                    <span>$<span id="checkoutSubtotal">0.00</span></span>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <span>Shipping:</span>
+                                    <span>$<span id="checkoutShipping">5.99</span></span>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <span>Tax:</span>
+                                    <span>$<span id="checkoutTax">0.00</span></span>
+                                </div>
+                                <hr>
+                                <div class="d-flex justify-content-between fw-bold fs-5">
+                                    <span>Total:</span>
+                                    <span class="text-primary">$<span id="checkoutTotal">0.00</span></span>
+                                </div>
+                                
+                                <div class="security-badges mt-4">
+                                    <div class="text-center">
+                                        <i class="fas fa-shield-alt text-success me-2"></i>
+                                        <small class="text-muted">256-bit SSL Secured</small>
+                                    </div>
+                                    <div class="text-center mt-2">
+                                        <i class="fas fa-lock text-success me-2"></i>
+                                        <small class="text-muted">Secure Payment Processing</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Orders Modal -->
+    <div class="modal fade" id="ordersModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-receipt me-2"></i>My Orders
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="ordersContainer">
+                        <div class="text-center py-4">
+                            <i class="fas fa-receipt fa-3x text-muted mb-3"></i>
+                            <p class="text-muted">No orders found</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Confirmation Modal -->
+    <div class="modal fade" id="orderConfirmationModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title">
+                        <i class="fas fa-check-circle me-2"></i>Order Confirmed!
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-check-circle text-success" style="font-size: 4rem;"></i>
+                        <h4 class="mt-3">Thank you for your order!</h4>
+                        <p class="text-muted">Your order has been successfully placed and is being processed.</p>
+                    </div>
+                    <div id="orderConfirmationDetails"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Continue Shopping</button>
+                    <button type="button" class="btn btn-primary" onclick="viewOrder()">View Order Details</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
